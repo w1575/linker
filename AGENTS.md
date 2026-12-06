@@ -1,3 +1,27 @@
+# Linker
+
+## Local development
+
+- Use Laravel Sail from the repository root for PHP, Composer, Artisan, PHPUnit, and Pint. The app runs on the PHP 8.5 image defined in `docker/8.5`. The database service is PostgreSQL (`pgsql`).
+- For a fresh checkout, copy `.env.example` to `.env` if it does not exist. Set `DB_CONNECTION=pgsql`, `DB_HOST=pgsql`, and `DB_PORT=5432`. Set `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` for the local Compose database. Keep local credentials in `.env`.
+- If `vendor/bin/sail` is missing, install the locked dependencies with the repository's Docker image:
+
+  ```sh
+  WWWUSER="$(id -u)" WWWGROUP="$(id -g)" docker compose run --build --rm --no-deps laravel.test composer install
+  ```
+
+- Start the stack with `./vendor/bin/sail up -d`. Generate the application key on first setup with `./vendor/bin/sail artisan key:generate --no-interaction`, then run `./vendor/bin/sail artisan migrate --no-interaction`.
+- Run targeted tests with `./vendor/bin/sail php vendor/bin/phpunit tests/Feature/LinkCrudTest.php` or replace the path with the test that covers the change. PHPUnit uses the dedicated PostgreSQL database `testing` configured in `phpunit.xml`. Compose creates it when initializing a new PostgreSQL volume. If it is missing from an existing volume, create the test database separately.
+- Run Pint with `./vendor/bin/sail php vendor/bin/pint --dirty --format agent`. With uncommitted changes from other work, pass only the changed file paths to Pint and omit `--dirty`, which formats all dirty PHP files.
+- Inspect the migration history with `./vendor/bin/sail artisan migrate:status --no-interaction`. Use a new migration to change a schema that has already been applied.
+
+## Link API and seed data
+
+- The CRUD routes in `routes/api.php` use `App\Http\Controllers\LinkController` and Sanctum. Use the existing form requests, `LinkPolicy`, and `LinkResource` for validation, owner authorization, and serialization.
+- `users.id` and `links.id` are UUID primary keys. `links.user_id` is a UUID foreign key to `users.id`. Link codes in `short` are unique, including for soft-deleted links. The API derives ownership from the authenticated user and leaves `clicks_count` under server control.
+- Sanctum stores `personal_access_tokens.tokenable_id` as a string so it can store a user's UUID. Keep this compatible with `User` when changing authentication or key types.
+- Use `DatabaseSeeder` as the entry point for baseline local data. Run `./vendor/bin/sail artisan db:seed --class=LinkSeeder --no-interaction` for link data used in manual checks. In automated tests, use factories to set up the specific records and owners each test needs.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

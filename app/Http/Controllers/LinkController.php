@@ -4,63 +4,55 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreLinkRequest;
 use App\Http\Requests\UpdateLinkRequest;
+use App\Http\Resources\LinkResource;
 use App\Models\Link;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Gate;
 
 class LinkController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request): AnonymousResourceCollection
     {
+        Gate::authorize('viewAny', Link::class);
 
+        $links = Link::query()
+            ->whereBelongsTo($request->user())
+            ->latest()
+            ->orderByDesc('id')
+            ->paginate();
+
+        return LinkResource::collection($links);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    public function store(StoreLinkRequest $request): LinkResource
     {
-        //
+        $link = Link::createFor($request->user(), $request->validated('origin'));
+
+        return new LinkResource($link->refresh());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreLinkRequest $request)
+    public function show(Link $link): LinkResource
     {
-        //
+        Gate::authorize('view', $link);
+
+        return new LinkResource($link);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Link $link)
+    public function update(UpdateLinkRequest $request, Link $link): LinkResource
     {
-        //
+        $link->update($request->validated());
+
+        return new LinkResource($link);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Link $link)
+    public function destroy(Link $link): Response
     {
-        //
-    }
+        Gate::authorize('delete', $link);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateLinkRequest $request, Link $link)
-    {
-        //
-    }
+        $link->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Link $link)
-    {
-        //
+        return response()->noContent();
     }
 }

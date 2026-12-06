@@ -4,7 +4,6 @@ namespace App\Policies;
 
 use App\Models\Link;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class LinkPolicy
 {
@@ -13,7 +12,7 @@ class LinkPolicy
      */
     public function viewAny(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -21,7 +20,7 @@ class LinkPolicy
      */
     public function view(User $user, Link $link): bool
     {
-        return false;
+        return $link->user_id === $user->getKey();
     }
 
     /**
@@ -29,7 +28,7 @@ class LinkPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -37,7 +36,7 @@ class LinkPolicy
      */
     public function update(User $user, Link $link): bool
     {
-        return false;
+        return $link->user_id === $user->getKey();
     }
 
     /**
@@ -45,7 +44,7 @@ class LinkPolicy
      */
     public function delete(User $user, Link $link): bool
     {
-        return false;
+        return $link->user_id === $user->getKey();
     }
 
     /**

@@ -7,3 +7,62 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@theme {
+    --color-canvas: #f5f6f1;
+    --color-ink: #171d16;
+    --color-muted: #565f54;
+    --color-line: #dce1d7;
+    --color-accent: #d5f86f;
+}
+
+@layer components {
+    .shell {
+        @apply mx-auto w-full max-w-6xl px-4 sm:px-8;
+    }
+
+    .panel, .auth-panel {
+        @apply rounded-2xl border border-line bg-white;
+    }
+
+    .auth-panel {
+        @apply mx-auto max-w-md p-6 sm:p-9;
+    }
+
+    .page-title {
+        @apply text-3xl font-bold tracking-tight sm:text-4xl;
+    }
+
+    .button {
+        @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors;
+    }
+
+    .button-primary {
+        @apply border-ink bg-accent text-ink hover:bg-lime-300;
+    }
+
+    .button-outline {
+        @apply border-line bg-white hover:bg-canvas;
+    }
+
+    .nav-link {
+        @apply rounded-md px-2 py-2 text-sm font-semibold text-muted hover:text-ink;
+    }
+
+    .text-link {
+        @apply font-semibold text-ink underline underline-offset-4;
+    }
+
+    .field {
+        @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base text-ink placeholder:text-muted aria-invalid:border-red-600;
+    }
+
+    .link-preview {
+        background-image: radial-gradient(circle at center, #ffffff35 1px, transparent 1px);
+        background-size: 16px 16px;
+    }
+
+    :is(a, button, input):focus-visible {
+        @apply outline-2 outline-offset-3 outline-green-700;
+    }
+}

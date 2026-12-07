@@ -15,11 +15,21 @@
 - Run Pint with `./vendor/bin/sail php vendor/bin/pint --dirty --format agent`. With uncommitted changes from other work, pass only the changed file paths to Pint and omit `--dirty`, which formats all dirty PHP files.
 - Inspect the migration history with `./vendor/bin/sail artisan migrate:status --no-interaction`. Use a new migration to change a schema that has already been applied.
 
-## Link API and seed data
+## Queues
+
+- Sail uses Redis for queues (`QUEUE_CONNECTION=redis`, `REDIS_HOST=redis`). Apply these values to existing local `.env` files. The Redis service is available within the Compose network and stores its append-only log in the `sail-redis` volume.
+- Run the local worker in a separate terminal with `./vendor/bin/sail artisan queue:work redis --no-interaction`. PHPUnit uses the synchronous queue driver by default. Use a separate queue for checks that require a real Redis worker.
+
+## Web authentication and links
 
 - The CRUD routes in `routes/api.php` use `App\Http\Controllers\LinkController` and Sanctum. Use the existing form requests, `LinkPolicy`, and `LinkResource` for validation, owner authorization, and serialization.
-- `users.id` and `links.id` are UUID primary keys. `links.user_id` is a UUID foreign key to `users.id`. Link codes in `short` are unique, including for soft-deleted links. The API derives ownership from the authenticated user and leaves `clicks_count` under server control.
-- Sanctum stores `personal_access_tokens.tokenable_id` as a string so it can store a user's UUID. Keep this compatible with `User` when changing authentication or key types.
+- Browser authentication uses the session-based `web` guard. The protected `/dashboard` uses Blade and `WebLinkController`. It shares the link form requests and `LinkPolicy` with the API.
+- `users.id` and `links.id` are UUID primary keys. `links.user_id` is a UUID foreign key to `users.id`. Both CRUD entry points derive ownership from the authenticated user and leave `clicks_count` under server control.
+- Create links through `Link::createFor()`. It generates an eight-character alphanumeric `short` code and retries on a unique constraint violation. The code is read-only in CRUD and remains unique across active and soft-deleted links.
+- `sessions.user_id` and Sanctum's `personal_access_tokens.tokenable_id` are strings so they can store a user's UUID. Keep both compatible with `User` when changing authentication or key types.
+
+## Seed data
+
 - Use `DatabaseSeeder` as the entry point for baseline local data. Run `./vendor/bin/sail artisan db:seed --class=LinkSeeder --no-interaction` for link data used in manual checks. In automated tests, use factories to set up the specific records and owners each test needs.
 
 <laravel-boost-guidelines>

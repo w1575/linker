@@ -1,5 +1,6 @@
 <?php
 
+use App\Events\LinkClicked;
 use App\Http\Controllers\WebAuthController;
 use App\Models\Link;
 use Illuminate\Support\Facades\Route;
@@ -21,10 +22,12 @@ Route::middleware('auth:web')->group(function (): void {
     require __DIR__.'/web/link.php';
 });
 
-Route::get('/{slug}', function (string $slug) {
-    $link = Link::where('short', $slug)->firstOrFail();
+Route::get('/{short}', function (string $short) {
+    $link = Link::where('short', $short)->firstOrFail();
     if ($link !== null) {
+        LinkClicked::dispatch($link);
         return redirect($link->origin);
     }
+
     return abort(404);
-});
+})->name('go-to-origin');

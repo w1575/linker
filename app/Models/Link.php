@@ -62,6 +62,9 @@ class Link extends Model
     use SoftDeletes;
     use Timestamp;
 
+    /**
+     * @throws Throwable
+     */
     public static function createFor(User $user, string $origin): self
     {
         return retry(5, function () use ($user, $origin): self {
@@ -80,5 +83,10 @@ class Link extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function incrementClick(): void
+    {
+        $this->increment('clicks_count');
     }
 }

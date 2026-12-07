@@ -21,7 +21,10 @@
                         <p class="mt-1 break-all text-sm text-muted">{{ $listedLink->origin }}</p>
                         <p class="mt-2 text-xs tabular-nums text-muted">Переходы: {{ $listedLink->clicks_count }}</p>
                     </div>
-                    <a class="button button-outline justify-self-start" href="{{ route('web.links.edit', $listedLink) }}">Изменить</a>
+                    <div class="grid gap-2 justify-self-start">
+                        <a class="button button-outline" href="{{ route('web.links.edit', $listedLink) }}">Изменить</a>
+                        <a class="button button-primary" target="_blank" href="{{ route('go-to-origin', $listedLink->short) }}">Перейти</a>
+                    </div>
                 </article>
             @empty
                 <p class="px-5 py-10 text-sm text-muted sm:px-6">Здесь появятся созданные вами ссылки.</p>

@@ -17,6 +17,13 @@
             <div class="flex items-center gap-2 sm:gap-4">
                 @auth('web')
                     <a class="nav-link" href="{{ route('dashboard') }}">Мои ссылки</a>
+                    @php
+                    /* @var \App\Models\User $user */
+                    $user = auth('web')->user();
+                    @endphp
+                    @if($user->isAdmin())
+                        <a class="nav-link" href="{{ route('admin.dashboard') }}">Панель администратора</a>
+                    @endif
                     <form method="post" action="{{ route('logout') }}">
                         @csrf
                         <button class="button button-outline" type="submit">Выйти</button>

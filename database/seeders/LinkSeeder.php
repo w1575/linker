@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
 use App\Models\Link;
@@ -13,7 +15,7 @@ class LinkSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory(10)->create();
+        User::factory(10)->member()->create();
         Link::factory(50)->create();
     }
 }

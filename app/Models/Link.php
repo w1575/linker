@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Carbon\Traits\Timestamp;
@@ -28,7 +30,6 @@ use Throwable;
  * @property int $user_id
  * @property int $clicks_count Число перешедших людей
  * @property-read User $user
- *
  * @method static LinkFactory factory($count = null, $state = [])
  * @method static Builder<static>|Link newModelQuery()
  * @method static Builder<static>|Link newQuery()
@@ -44,11 +45,8 @@ use Throwable;
  * @method static Builder<static>|Link whereUuid($value)
  * @method static Builder<static>|Link withTrashed(bool $withTrashed = true)
  * @method static Builder<static>|Link withoutTrashed()
- *
  * @property string $id
- *
  * @method static Builder<static>|Link whereId($value)
- *
  * @mixin Eloquent
  */
 #[Fillable(['origin'])]

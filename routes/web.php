@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Events\LinkClicked;
 use App\Http\Controllers\WebAuthController;
 use App\Models\Link;
@@ -16,13 +18,16 @@ Route::middleware('guest:web')->group(function (): void {
     Route::post('/register', [WebAuthController::class, 'register'])->middleware('throttle:5,1')->name('register.store');
 });
 
+require __DIR__ . '/web/admin.php';
+
 Route::middleware('auth:web')->group(function (): void {
     Route::post('/logout', [WebAuthController::class, 'logout'])->name('logout');
 
     require __DIR__.'/web/link.php';
 });
 
-Route::get('/{short}', function (string $short) {
+
+Route::get('/go/{short}', function (string $short) {
     $link = Link::where('short', $short)->firstOrFail();
     if ($link !== null) {
         LinkClicked::dispatch($link);

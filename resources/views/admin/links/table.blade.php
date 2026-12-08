@@ -23,7 +23,7 @@
                         <th class="px-5 py-4 font-mono font-semibold" scope="row">/{{ $link->short }}</th>
                         <td class="px-5 py-4 wrap-anywhere">{{ $link->origin }}</td>
                         <td class="px-5 py-4 whitespace-nowrap">{{ $link?->user->name }}</td>
-                        <td class="px-5 py-4 text-right tabular-nums">{{ $link['clicks'] }}</td>
+                        <td class="px-5 py-4 text-right tabular-nums">{{ $link['clicks_count'] }}</td>
                         <td class="px-5 py-4">
                             <span @class([
                                 'inline-block rounded-full px-2.5 py-1 text-xs font-semibold',
@@ -33,10 +33,12 @@
                         </td>
                     </tr>
                 @endforeach
-                <div class="px-5 py-5">
-                    {{ $links->links() }}
-                </div>
+
             </tbody>
         </table>
+        <hr class="hr border-b">
+        <div class="px-5 py-5">
+            {{ $links->links() }}
+        </div>
     </div>
 </section>

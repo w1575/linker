@@ -9,7 +9,7 @@
     </div>
 
     <div class="grid gap-6">
-        @include('admin.links.table', ["links" => $links])
+        @include('admin.links.table')
         @include('admin.users.table')
     </div>
 @endsection

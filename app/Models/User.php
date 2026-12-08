@@ -81,4 +81,9 @@ class User extends Authenticatable
     {
         return $this->userRoles()->where('role', 'admin')->exists();
     }
+
+    public function links(): Builder|HasMany
+    {
+        return $this->hasMany(Link::class);
+    }
 }

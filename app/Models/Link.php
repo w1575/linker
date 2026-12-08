@@ -87,4 +87,9 @@ class Link extends Model
     {
         $this->increment('clicks_count');
     }
+
+    public function isActive(): bool
+    {
+        return $this->deleted_at === null;
+    }
 }

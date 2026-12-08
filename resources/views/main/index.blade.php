@@ -18,7 +18,7 @@
                 <p class="mb-3 text-xs font-medium text-zinc-300">Оригинальный адрес</p>
                 <p class="mb-5 overflow-hidden rounded-lg border border-white/15 px-3 py-3 font-mono text-xs text-zinc-200">example.com/articles/long-address</p>
                 <p class="mb-3 text-xs font-medium text-zinc-300">Короткий код</p>
-                <p class="flex items-center justify-between rounded-lg bg-accent px-3 py-3 font-mono text-sm font-bold text-ink">/my-link <span aria-hidden="true">↗</span></p>
+                <p class="flex items-center justify-between rounded-lg bg-accent px-3 py-3 font-mono text-sm font-bold text-ink">/e13dkd7d <span aria-hidden="true">↗</span></p>
             </div>
         </div>
     </section>
